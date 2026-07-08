@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Escape AR - PictoBlox Style</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <video id="camera" autoplay playsinline muted></video>
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <section id="title" class="screen active">
+    <div class="card">
+      <p class="eyebrow">AR NEON EDITION</p>
+      <h1>หนีตาย<br><span>งานแต่งสุดป่วน</span></h1>
+      <p>ใช้ <b>Hand Pose</b> ผ่านกล้องควบคุมเจ้าบ่าว: เลื่อนมือซ้าย-ขวาเพื่อหลบเจ้าสาว เก็บแหวน และใช้โล่จากท่าจีบนิ้ว</p>
+      <button id="startBtn">▶ เริ่มหลบหนี!</button>
+      <p class="hint">ต้องอนุญาตกล้องและเปิดเสียง • ถ้ากล้องใช้ไม่ได้ กดปุ่มลูกศร/Space เล่นสำรองได้</p>
+    </div>
+  </section>
+
+  <section id="gameover" class="screen">
+    <div class="card">
+      <h2>โดนจับได้!</h2>
+      <p>คุณต้องเข้าพิธีแต่งงานแล้ว...</p>
+      <p class="big">คะแนน: <span id="finalScore">0</span></p>
+      <p>แหวนที่เก็บได้: <span id="finalCoins">0</span></p>
+      <button id="restartBtn">หนีอีกครั้ง!</button>
+    </div>
+  </section>
+
+  <aside id="hud">
+    <div>Score <b id="score">0</b></div>
+    <div>เวลา <b id="time">60</b>s</div>
+    <div>ชีวิต <b id="lives">3</b></div>
+    <div>Combo <b id="combo">x1</b></div>
+    <div>AI <b id="aiStatus">กำลังรอ</b></div>
+  </aside>
+
+  <div id="controls">
+    ✋ เลื่อนมือ: ซ้าย/ขวา • ☝️ มือสูง: กระโดด • 🤏 จีบนิ้ว: โล่ • โบนัส: ความเร็วเพิ่มเมื่อคะแนนถึง 10 และมีโคลนไอเทม/ศัตรู
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
